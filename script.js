@@ -26,6 +26,8 @@ function playRound(humanChoice, computerChoice) {
         console.log(`You loose! ${computerChoice} beats ${humanChoice}. 
             Your score: ${humanScore}. Computer Score: ${computerScore}`);
     }
+    userScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
 }
 
 function playGame() {
@@ -34,8 +36,31 @@ function playGame() {
     playRound(humanSelection, computerSelection);
 }
 
-playGame();
-playGame();
-playGame();
-playGame();
-playGame();
+const rockButton = document.querySelector("#rock-btn");
+const paperButton = document.querySelector("#paper-btn");
+const scissorButton = document.querySelector("#scissor-btn");
+const userScoreSpan = document.querySelector("#user-score");
+const computerScoreSpan = document.querySelector("#computer-score");
+
+function buttonClick(e) {
+    const computerSelection = getComputerChoice();
+    console.log(e);
+    let item = "rock";
+    switch (e.target.id) {
+        case "#rock-btn": 
+            item = "rock";
+            break;
+        case "#paper-btn":
+            item = "paper";
+            break;
+        case "#scissor-btn":
+            item = "scissor";
+            break;
+        default: break;
+    }
+    playRound(item, computerSelection);
+}
+
+rockButton.addEventListener("click", buttonClick);
+paperButton.addEventListener("click", buttonClick);
+scissorButton.addEventListener("click", buttonClick);
